@@ -1,1 +1,2 @@
-Sidebar
+- What's inside
+    - [Symfony 3 directory structure](Symfony-3-directory-structure.md)
