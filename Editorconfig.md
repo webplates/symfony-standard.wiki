@@ -1,5 +1,3 @@
-# Editorconfig
-
 Helps you writting code in the same style in any IDE.
 
 

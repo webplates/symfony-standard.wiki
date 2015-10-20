@@ -1,5 +1,3 @@
-# Symfony 3 directory structure
-
 (**Note:** This is still **Symfony2**.)
 
 Symfony 3 directory structure will be a bit different.

@@ -1,5 +1,3 @@
-# Assetic
-
 As of Symfony 3.0 Assetic will be removed. The reasoning behind can be checked here: symfony/symfony-standard#860
 
 In the past few years it became clear that PHP will never be as popuplar as Node when it comes to frontend development.

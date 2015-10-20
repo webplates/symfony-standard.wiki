@@ -1,5 +1,3 @@
-# Capistrano deployment
-
 [Capistrano](http://capistranorb.com/) is
 
 > A remote server automation and deployment tool written in Ruby.

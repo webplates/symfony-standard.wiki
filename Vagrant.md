@@ -1,5 +1,3 @@
-# Vagrant
-
 Vagrant is famous about being extremely slow with Symfony.
 There are various reason for that, but all of them originate from one: bad I/O performance.
 There are some best practices out there, some of them work, some doesn't.
