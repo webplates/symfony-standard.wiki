@@ -1,2 +1,7 @@
 - What's inside
     - [Symfony 3 directory structure](Symfony-3-directory-structure)
+    - [Capistrano deployment](Capistrano-deployment)
+    - [Editorconfig](Editorconfig)
+    - [Vagrant](Vagrant)
+- What's removed
+    - [Assetic](Assetic)
