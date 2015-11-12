@@ -3,5 +3,6 @@
     - [Capistrano deployment](Capistrano-deployment)
     - [Editorconfig](Editorconfig)
     - [Vagrant](Vagrant)
+    - [Doctrine](Doctrine)
 - What's removed
     - [Assetic](Assetic)
