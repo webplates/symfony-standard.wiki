@@ -22,6 +22,13 @@ If you want to further improve the speed,
 check [this](http://chase-seibert.github.io/blog/2014/03/09/vagrant-cachefilesd.html) guide.
 
 
+## Installed plugins
+
+Some (optional) plugins are preconfigured. You can use them if they are installed on your computer.
+
+- [Hostmanager](https://github.com/smdahlen/vagrant-hostmanager): add the VM hostname to your hosts file.
+
+
 ## How to remove?
 
 Removing Vagrant is simple:
@@ -29,9 +36,10 @@ Removing Vagrant is simple:
 1. Remove the `Vagrantfile`
 2. Remove the `ansible/` directory
 3. Remove this line from `.gitignore`: `/.vagrant/`
-4. Remove `app/vagrant/` directory
-5. Remove `web/app_vagrant.php`
-6. Remove these lines from `app/AppKernel.php`:
+4. Remove `app/config/config_vagrant.yml` directory
+5. Remove `app/vagrant/` directory
+6. Remove `web/app_vagrant.php`
+7. Remove these lines from `app/AppKernel.php`:
 
 ``` php
 ...
