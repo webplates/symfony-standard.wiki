@@ -18,6 +18,7 @@ Removing Migrations and Fixtures is simple:
 5. Remove `src/AppBundle/DataFixtures` directory
 6. Remove `src/AppBundle/Entity` directory
 7. Remove `helloAction` method from `DefaultController`
+8. Remove Composer dependencies and update composer
 
 
 
