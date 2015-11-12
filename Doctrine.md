@@ -23,6 +23,9 @@ Removing Migrations and Fixtures is simple:
 
 
 <http://symfony.com/doc/current/bundles/DoctrineMigrationsBundle/index.html>
+
 <http://docs.doctrine-project.org/projects/doctrine-migrations/en/latest/index.html>
+
 <http://symfony.com/doc/current/bundles/DoctrineFixturesBundle/index.html>
+
 <https://github.com/doctrine/data-fixtures>
