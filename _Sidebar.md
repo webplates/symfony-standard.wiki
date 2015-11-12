@@ -4,5 +4,6 @@
     - [Editorconfig](Editorconfig)
     - [Vagrant](Vagrant)
     - [Doctrine](Doctrine)
+    - [Psysh](Psysh)
 - What's removed
     - [Assetic](Assetic)
