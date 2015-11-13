@@ -5,5 +5,6 @@
     - [Vagrant](Vagrant)
     - [Doctrine](Doctrine)
     - [Psysh](Psysh)
+    - [Gitattributes](Gitattributes)
 - What's removed
     - [Assetic](Assetic)
