@@ -6,5 +6,6 @@
     - [Doctrine](Doctrine)
     - [Psysh](Psysh)
     - [Gitattributes](Gitattributes)
+    - [Gulp](Gulp)
 - What's removed
     - [Assetic](Assetic)
