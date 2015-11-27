@@ -88,6 +88,7 @@ $ php bin/console assets:install
 Remove the following files/directories from the project:
 
 - src/AppBundle/Resources/
+- .stylelintrc
 - bower.json
 - Gruntfile.js
 - package.json
