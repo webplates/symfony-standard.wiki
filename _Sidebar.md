@@ -7,5 +7,6 @@
     - [Psysh](Psysh)
     - [Gitattributes](Gitattributes)
     - [Gulp](Gulp)
+    - [Kernel Storage](Kernel-storage)
 - What's removed
     - [Assetic](Assetic)

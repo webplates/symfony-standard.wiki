@@ -12,10 +12,8 @@ Moving these files out of the synced folder is the key.
 
 **Note:** Unlike other solutions, this one does not actually move anything out of the application directory.
 Cache, log and vendor still remain in the application (no symlinking or other hacks).
-The `vagrant` environment simply uses different paths in the box, so these are available on the box as well:
-
-- Cache, logs and sessions are in the shared memory
-- Vendors are in the tmo directory
+The `vagrant` environment simply uses different paths in the box, so these are available on the box as well
+(`/opt/symfony` by default).
 
 
 If you want to further improve the speed,
@@ -36,24 +34,6 @@ Removing Vagrant is simple:
 1. Remove the `Vagrantfile`
 2. Remove the `ansible/` directory
 3. Remove this line from `.gitignore`: `/.vagrant/`
-4. Remove `app/config/config_vagrant.yml` directory
-5. Remove `app/vagrant/` directory
-6. Remove `web/app_vagrant.php`
-7. Remove these lines from `app/AppKernel.php`:
-
-``` php
-...
-
-        if ($this->environment === 'vagrant') {
-            return '/dev/shm/symfony/cache/'.$this->environment;
-        }
-
-...
-
-        if ($this->environment === 'vagrant') {
-            return '/dev/shm/symfony/logs';
-        }
-```
 
 
 <https://www.vagrantup.com>
