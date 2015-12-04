@@ -8,5 +8,6 @@
     - [Gitattributes](Gitattributes)
     - [Gulp](Gulp)
     - [Kernel Storage](Kernel-storage)
+    - [Maintenance](Maintenance)
 - What's removed
     - [Assetic](Assetic)
