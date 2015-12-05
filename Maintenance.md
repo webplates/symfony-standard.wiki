@@ -6,7 +6,7 @@ In ideal cases it is transparent, your application can just work as before, but 
 
 1. Remove `lexik_maintenance` section from `config.yml`
 2. Remove `LexikMaintenanceBundle` from `AppKernel`
-8. Remove Composer dependencies and update composer
+3. Remove Composer dependencies and update composer
 
 
 <https://github.com/lexik/LexikMaintenanceBundle>

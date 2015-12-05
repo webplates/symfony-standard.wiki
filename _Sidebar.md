@@ -9,5 +9,6 @@
     - [Gulp](Gulp)
     - [Kernel Storage](Kernel-storage)
     - [Maintenance](Maintenance)
+    - [Phpmetrics](Phpmetrics)
 - What's removed
     - [Assetic](Assetic)
