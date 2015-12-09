@@ -26,6 +26,7 @@ added to the end of each feature documentation.
 
 ## Table of Contents
 
+- Getting started
 - What's inside
     - [Symfony 3 directory structure](Symfony-3-directory-structure)
     - [Capistrano deployment](Capistrano-deployment)
@@ -39,3 +40,41 @@ As in the original version, all libraries and bundles included in the Symfony St
 released under the MIT or BSD license.
 
 Enjoy!
+
+
+## Getting started
+
+After cloning the repository there are a few steps you need to do before using it.
+
+
+### Requirements
+
+- Composer
+- Node
+- Vagrant > 1.5
+
+
+Make sure that you have `bower` and `gulp cli` installed:
+
+`$ npm install -g bower gulp-cli`
+
+
+### Dependencies
+
+You need to install a few dependencies of Symfony and the frontend workflow:
+
+``` bash
+$ composer install
+$ npm install
+$ bower install
+```
+
+
+### Build
+
+After installing all dependencies, it's time to build:
+
+``` bash
+$ gulp build
+$ php bin/console cache:clear
+```
