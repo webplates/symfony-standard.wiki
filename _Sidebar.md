@@ -10,5 +10,6 @@
     - [Kernel Storage](Kernel-storage)
     - [Maintenance](Maintenance)
     - [Phpmetrics](Phpmetrics)
+    - [Docker](Docker)
 - What's removed
     - [Assetic](Assetic)
