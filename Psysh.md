@@ -2,13 +2,13 @@
 
 Allows to easily debug your application from console.
 
+
 ## How to remove?
 
 Removing Psysh is simple:
 
-1. Remove `PsyshBundle` `AppKernel`
-2. Remove Composer dependency and update composer
-
+1. Remove `PsyshBundle` from `AppKernel`
+2. Remove theofidry/psysh-bundle Composer dependency
 
 
 <http://psysh.org/>

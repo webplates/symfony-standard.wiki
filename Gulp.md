@@ -11,29 +11,13 @@ A basic frontend skeleton is also included:
 
 ## Prerequisites
 
-Install NodeJS with your OS's package manager or from the [official website](https://nodejs.org/en/download/).
-You can also use Nodebrew(https://github.com/hokaccha/nodebrew) to install it locally.
-
-Install bower and gulp runner:
-
-``` bash
-$ npm install -g bower gulp-cli
-```
-
-(**Note:** You might have to run this command with `sudo` if you installed Node globally.)
-
-Install project dependencies:
-
-``` bash
-$ npm install
-$ bower install
-```
+See the [Development](Development) section for requirements and installation.
 
 
 ## How to use
 
 Assets are located in `src/AppBundle/Resources/assets` and get built to `src/AppBundle/Resources/public`.
-(The latter path is added to `gitignore`.)
+(The latter path is added to `gitignore`)
 
 Start working on your project and use the following command to watch for changes:
 
@@ -65,7 +49,7 @@ Use the following commant to build assets for production:
 $ gulp build --env production
 ```
 
-(**Note:** Environment setting works for every command)
+**Note:** Environment setting works for every command.
 
 
 ### Assets in the web root
@@ -87,10 +71,10 @@ $ php bin/console assets:install
 
 Remove the following files/directories from the project:
 
+- .babelrc
 - src/AppBundle/Resources/
-- .stylelintrc
 - bower.json
-- Gruntfile.js
+- gulpfile.babel.js
 - package.json
 
 Remove `Node - Bower - Gulp` related items from `.gitignore` (and remove the files/directories listed in it as well).

@@ -14,6 +14,8 @@ The storage dir is set using environment variable (to `/opt/symfony` by default)
 If you want to further improve the speed,
 check [this](http://chase-seibert.github.io/blog/2014/03/09/vagrant-cachefilesd.html) guide.
 
+For easy provisioninig, the Vagrant setup uses [Ansible](https://www.ansible.com).
+
 
 ## Configuration
 

@@ -31,9 +31,10 @@ added to the end of most feature documentation.
     - [Symfony 3 directory structure](Symfony-3-directory-structure)
     - [Storage dir](Storage-dir)
     - [Capistrano deployment](Capistrano-deployment)
-    - [Doctrine](Doctrine)
+    - [Database](Database)
     - [Psysh](Psysh)
     - [Maintenance](Maintenance)
+    - [Monitor](Monitor)
     - [Gulp](Gulp)
     - [Editorconfig](Editorconfig)
     - [Gitattributes](Gitattributes)
@@ -43,6 +44,7 @@ added to the end of most feature documentation.
     - [Vagrant](Vagrant)
     - [Docker](Docker)
     - [Local development environment](Local-development-environment)
+
 
 
 As in the original version, all libraries and bundles included in the Symfony Standard Edition are
