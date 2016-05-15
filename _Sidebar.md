@@ -15,3 +15,4 @@
     - [Vagrant](Vagrant)
     - [Docker](Docker)
     - [Local development environment](Local-development-environment)
+- [Testing](Testing)
