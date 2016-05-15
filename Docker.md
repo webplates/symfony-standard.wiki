@@ -1,32 +1,49 @@
 Docker is a powerful container system which allows to run your application in containers. This symfony version comes
 with a set of development containers.
 
+
+## Configuration
+
+For the moment the only possible configuration is Blackfire credentials. See `etc/docker/env/blackfire.env.example`.
+
+
+## Setup
+
 ``` bash
+$ mkdir -p var/docker # You will get permission issues locally if you don't create this directory first
 $ docker-compose up -d
-$ chmod 777 var/cache
-$ chmod 777 var/logs
+$ docker-composer run php bin/deps
+$ docker-composer run frontend bin/deps
+$ docker-composer run php bin/setup
+$ docker-composer run frontend gulp build
 ```
 
+See the above steps explained in [Development](Development) section.
 
-To ease using composer, add this function to your environment:
+
+## Tips & Tricks
+
+### Composer command
+
+To ease using Composer, you can add this function to your shell environment:
 
 ``` bash
 docomposer() {
-        docker-compose run php composer $@
+    docker-compose run php composer $@
 }
 ```
+
+### IP address retrieval
 
 Currently automatic IP update is not possible, so you have to manually look for your web container's IP
 and update it in your hosts file:
 
 ``` bash
-$ docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' `docker ps | grep symfonystandard_web | awk '{print $1}'`
+$ ./etc/docker/bin/ip web
 ```
 
-You might want to do the same with your kibana container.
 
-
-## Troubleshouting
+## Troubleshooting
 
 Understanding and using docker is not easy. Also, hence it's nature, it only runs flawlessly on linux machines.
 
@@ -47,8 +64,7 @@ Although dlite was a great solution, there are some
 Removing Docker is simple:
 
 1. Remove the `docker-compose.yml` file
-2. Remove the `docker/` directory
-3. Remove docker related lines from `.gitattributes`
+2. Remove the `etc/docker/` directory
 
 
 <https://www.docker.com>

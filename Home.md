@@ -21,7 +21,7 @@ If you are looking for the original version, you can find it [here](https://gith
 However I suggest continue reading first as you might find a few interesting features you might want to use.
 
 This skeleton does not try to force you to use any of the included features, thus a *How to remove/add back?* section is
-added to the end of each feature documentation.
+added to the end of most feature documentation.
 
 
 ## Table of Contents
@@ -29,11 +29,20 @@ added to the end of each feature documentation.
 - Getting started
 - What's inside
     - [Symfony 3 directory structure](Symfony-3-directory-structure)
+    - [Storage dir](Storage-dir)
     - [Capistrano deployment](Capistrano-deployment)
+    - [Doctrine](Doctrine)
+    - [Psysh](Psysh)
+    - [Maintenance](Maintenance)
+    - [Gulp](Gulp)
     - [Editorconfig](Editorconfig)
-    - [Vagrant](Vagrant)
+    - [Gitattributes](Gitattributes)
 - What's removed
     - [Assetic](Assetic)
+- [Development](Development)
+    - [Vagrant](Vagrant)
+    - [Docker](Docker)
+    - [Local development environment](Local-development-environment)
 
 
 As in the original version, all libraries and bundles included in the Symfony Standard Edition are
@@ -49,32 +58,13 @@ After cloning the repository there are a few steps you need to do before using i
 
 ### Requirements
 
-- Composer
-- Node
-- Vagrant > 1.5
+One of the following:
+
+- [Vagrant](https://www.vagrantup.com) (and [Ansible](https://www.ansible.com))
+- [Docker](https://www.docker.com) with [Docker Compose](https://docs.docker.com/compose/overview/)
+- [Local development environment](Local-development-environment)
 
 
-Make sure that you have `bower` and `gulp cli` installed:
+### Installation
 
-`$ npm install -g bower gulp-cli`
-
-
-### Dependencies
-
-You need to install a few dependencies of Symfony and the frontend workflow:
-
-``` bash
-$ composer install
-$ npm install
-$ bower install
-```
-
-
-### Build
-
-After installing all dependencies, it's time to build:
-
-``` bash
-$ gulp build
-$ php bin/console cache:clear
-```
+See the documentation pages for the requirements above.
