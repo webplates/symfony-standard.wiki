@@ -5,11 +5,10 @@ In this project you will find a solution which is integrated into the applicatio
 to make a compromise:
 
 - NFS is used instead of Virtualbox sync
-- Composer dependencies and cache/logs are moved out of the root thanks to [Storage dir](Storage-dir)
+- Cache/logs are moved out of the root using environment variable parameter override
 
 **Note:** Unlike other solutions, this one does not actually move anything out of the application directory.
 Cache, log and vendor still remain in the application (no symlinking or other hacks).
-The storage dir is set using environment variable (to `/opt/symfony` by default).
 
 If you want to further improve the speed,
 check [this](http://chase-seibert.github.io/blog/2014/03/09/vagrant-cachefilesd.html) guide.
@@ -31,8 +30,8 @@ The Vagrant setup provides two ways to configure the provision process:
 
 ``` bash
 $ vagrant up
-$ vagrant exec bin/deps
-$ vagrant exec bin/setup
+$ vagrant exec make deps
+$ vagrant exec make setup
 $ vagrant exec gulp build
 ```
 

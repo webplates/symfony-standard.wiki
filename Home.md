@@ -29,7 +29,6 @@ added to the end of most feature documentation.
 - Getting started
 - What's inside
     - [Symfony 3 directory structure](Symfony-3-directory-structure)
-    - [Storage dir](Storage-dir)
     - [Capistrano deployment](Capistrano-deployment)
     - [Database](Database)
     - [Psysh](Psysh)

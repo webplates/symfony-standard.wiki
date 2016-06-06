@@ -16,8 +16,8 @@ Both [Vagrant](Vagrant) and [Docker](Docker) come with the above infrastructure.
 
 ## Setup
 
-1. `$ bin/deps`
-2. `$ bin/setup`
+1. `$ make deps`
+2. `$ make setup`
 3. `$ gulp build`
 
 The above steps explained:
