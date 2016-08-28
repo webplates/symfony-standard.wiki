@@ -42,6 +42,8 @@ and update it in your hosts file:
 $ ./etc/docker/bin/ip web
 ```
 
+## Shell support
+
 
 ## Troubleshooting
 
