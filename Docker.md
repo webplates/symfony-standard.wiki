@@ -12,10 +12,10 @@ For the moment the only possible configuration is Blackfire credentials. See `et
 ``` bash
 $ mkdir -p var/docker # You will get permission issues locally if you don't create this directory first
 $ docker-compose up -d
-$ docker-composer run make deps
-$ docker-composer run frontend make deps
-$ docker-composer run make setup
-$ docker-composer run frontend gulp build
+$ docker-compose run app make deps
+$ docker-compose run frontend make deps
+$ docker-compose run app make setup
+$ docker-compose run frontend gulp build
 ```
 
 See the above steps explained in [Development](Development) section.
