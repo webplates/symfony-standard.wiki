@@ -23,26 +23,47 @@ See the above steps explained in [Development](Development) section.
 
 ## Tips & Tricks
 
-### Composer command
+### Override docker compose configuration
 
-To ease using Composer, you can add this function to your shell environment:
+There are some override file examples prepared in the repository.
+Use them to add custom config (port forward rules, blackfire config, etc)
 
-``` bash
-docomposer() {
-    docker-compose run php composer $@
-}
-```
-
-### IP address retrieval
-
-Currently automatic IP update is not possible, so you have to manually look for your web container's IP
-and update it in your hosts file:
-
-``` bash
-$ ./etc/docker/bin/ip web
-```
 
 ## Shell support
+
+You can use the following snippets for easier docker compose usage.
+Use it in your BASH/ZSH startup script.
+
+``` bash
+alias doco='docker-compose'
+
+# Alias for running production compose setup
+docop() {
+    if [[ -f docker-compose.prod.override.yml ]]; then
+        docker-compose -f docker-compose.prod.yml -f docker-compose.prod.override.yml $@
+    else
+        docker-compose -f docker-compose.prod.yml $@
+    fi
+}
+
+# Get IP address for one or all containers in a project
+dip() {
+    CONTAINER="$1"
+    PROJECT=$(echo ${PWD##*/} | tr -dc '[:alnum:]\n\r' | tr '[:upper:]' '[:lower:]')
+    
+    echo "$(docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}} {{.Config.Image}}' `docker ps | grep ${PROJECT}_${CONTAINER} | awk '{print $1}'`)"
+}
+
+# Run composer with unlimited memory
+docomposer() {
+    docker-compose run app php -d memory_limit=-1 `which composer` $@
+}
+
+# Run Symfony console with unlimited memory
+doconsole() {
+    docker-compose run app php -d memory_limit=-1 bin/console $1
+}
+```
 
 
 ## Troubleshooting
