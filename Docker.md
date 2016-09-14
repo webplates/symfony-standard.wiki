@@ -28,6 +28,27 @@ See the above steps explained in [Development](Development) section.
 There are some override file examples prepared in the repository.
 Use them to add custom config (port forward rules, blackfire config, etc)
 
+#### Custom port rules for web containers
+
+``` yaml
+    web:
+        ports:
+            - 8080:80
+```
+
+#### Use private git repositories in composer
+
+``` yaml
+    app:
+        volumes:
+            - $HOME/.ssh:/var/www/.ssh
+            - $SSH_AUTH_SOCK:/tmp/ssh.sock
+        environment:
+            SSH_AUTH_SOCK: /tmp/ssh.sock
+```
+
+For more examples see the override file templates in the repository.
+
 
 ## Shell support
 
@@ -56,7 +77,8 @@ dip() {
 
 # Run composer with unlimited memory
 docomposer() {
-    docker-compose run app php -d memory_limit=-1 `which composer` $@
+    # TODO: make which composer work
+    docker-compose run app php -d memory_limit=-1 /usr/local/bin/composer $@
 }
 
 # Run Symfony console with unlimited memory
