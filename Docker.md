@@ -50,6 +50,24 @@ Use them to add custom config (port forward rules, blackfire config, etc)
 For more examples see the override file templates in the repository.
 
 
+### Using MySQL
+
+#### Connect to MySQL from console
+
+``` bash
+$ docker-composer run db mysql -u root -h db # Spins up a new container
+$ docker-composer exec db mysql -u root # Runs the command in the same container
+```
+
+#### Import database
+
+The project root is mounted in the database container as well, so you can access any database dumps within.
+
+``` bash
+$ docker-compose run db sh -c "mysql -h db -u root symfony < /app/var/symfony.sql"
+```
+
+
 ## Shell support
 
 You can use the following snippets for easier docker compose usage.
@@ -77,13 +95,18 @@ dip() {
 
 # Run composer with unlimited memory
 docomposer() {
-    # TODO: make which composer work
+    # TODO: make "which composer" work
     docker-compose run app php -d memory_limit=-1 /usr/local/bin/composer $@
 }
 
 # Run Symfony console with unlimited memory
 doconsole() {
-    docker-compose run app php -d memory_limit=-1 bin/console $1
+    docker-compose run app php -d memory_limit=-1 bin/console $@
+}
+
+# Connect to MySQL console
+dodb() {
+    docker-compose exec db mysql -u root
 }
 ```
 
