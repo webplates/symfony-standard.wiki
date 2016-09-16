@@ -94,20 +94,14 @@ dip() {
 }
 
 # Run composer with unlimited memory
-docomposer() {
-    # TODO: make "which composer" work
-    docker-compose run app php -d memory_limit=-1 /usr/local/bin/composer $@
-}
+# TODO: make "which composer" work
+alias docomposer="docker-compose run app php -d memory_limit=-1 /usr/local/bin/composer $@"
 
 # Run Symfony console with unlimited memory
-doconsole() {
-    docker-compose run app php -d memory_limit=-1 bin/console $@
-}
+alias doconsole="docker-compose run app php -d memory_limit=-1 bin/console $@"
 
 # Connect to MySQL console
-dodb() {
-    docker-compose exec db mysql -u root
-}
+alias dodb="docker-compose exec db mysql -u root"
 ```
 
 
