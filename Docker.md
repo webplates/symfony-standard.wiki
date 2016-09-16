@@ -74,7 +74,7 @@ You can use the following snippets for easier docker compose usage.
 Use it in your BASH/ZSH startup script.
 
 ``` bash
-alias doco='docker-compose'
+alias doco="docker-compose"
 
 # Alias for running production compose setup
 docop() {
