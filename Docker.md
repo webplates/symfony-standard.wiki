@@ -1,5 +1,4 @@
-Docker is a powerful container system which allows to run your application in containers. This symfony version comes
-with a set of development containers.
+Docker is a powerful container system which allows to run your application in containers. This symfony version comes with a set of containers for development.
 
 
 ## Configuration
@@ -12,13 +11,13 @@ For the moment the only possible configuration is Blackfire credentials. See `et
 ``` bash
 $ mkdir -p var/docker # You will get permission issues locally if you don't create this directory first
 $ docker-compose up -d
-$ docker-compose run app make deps
+$ docker-compose run app make COMPOSEROPTS="--no-interaction" deps # Parameters are set through env vars
 $ docker-compose run frontend make deps
-$ docker-compose run app make setup
+$ docker-compose run app make [SCHEMA=true] [FIXTURES=true] setup
 $ docker-compose run frontend gulp build
 ```
 
-See the above steps explained in [Development](Development) section.
+See the above steps explained in [Development](Development#setup) section.
 
 
 ## Tips & Tricks
@@ -26,9 +25,17 @@ See the above steps explained in [Development](Development) section.
 ### Override docker compose configuration
 
 There are some override file examples prepared in the repository.
-Use them to add custom config (port forward rules, blackfire config, etc)
+Use them to add custom configuration, such as:
+
+- Custom `SYMFONY__` env vars to override parameter
+- Custom port mappings
+- Custom logging configuration
+- Custom volume mapping
+- etc.
 
 #### Custom port rules for web containers
+
+This configuration maps the 8080 port from localhost to the 80 port of the container.
 
 ``` yaml
     web:
@@ -67,6 +74,15 @@ The project root is mounted in the database container as well, so you can access
 $ docker-compose run db sh -c "mysql -h db -u root symfony < /app/var/symfony.sql"
 ```
 
+**Note:** When importing large files you might exceed the `max_allowed_packet` limitation of MySQL. To overcome this limitation, add the following to the `docker-compose.override.yml` file:
+
+``` yaml
+    db:
+        command: mysqld --max_allowed_packet=30M
+```
+
+To see other options for custom MySQL configuration, check the [official Docker Hub page](https://hub.docker.com/_/mysql/).
+
 
 ## Shell support
 
@@ -89,7 +105,7 @@ docop() {
 dip() {
     CONTAINER="$1"
     PROJECT=$(echo ${PWD##*/} | tr -dc '[:alnum:]\n\r' | tr '[:upper:]' '[:lower:]')
-    
+
     echo "$(docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}} {{.Config.Image}}' `docker ps | grep ${PROJECT}_${CONTAINER} | awk '{print $1}'`)"
 }
 
@@ -104,21 +120,20 @@ alias doconsole="docker-compose run app php -d memory_limit=-1 bin/console $@"
 alias dodb="docker-compose exec db mysql -u root"
 ```
 
+Click [here](assets/docker.sh) to download it as a file.
+
 
 ## Troubleshooting
 
 Understanding and using docker is not easy. Also, hence it's nature, it only runs flawlessly on linux machines.
 
-For OS X there is the famous [boot2docker](https://github.com/boot2docker/boot2docker), but unfortunately there is a
-[permission issue](https://github.com/boot2docker/boot2docker/issues/581) which is not yet solved for more than a year
-now. There are a few [workarounds](https://github.com/boot2docker/boot2docker/issues/581#issuecomment-153512609)
-which might work (more or less).
+(**Update:** Docker is now available on Windows and Mac too, but the common feedback shows that it's quite slow on these platforms.)
 
-I found using [dlite](https://github.com/nlf/dlite) to be the best solution. After fighting with boot2docker for weeks
-installing dlite solved the problem under 10 minutes.
+For OS X there is the famous [boot2docker](https://github.com/boot2docker/boot2docker), but unfortunately there is a [permission issue](https://github.com/boot2docker/boot2docker/issues/581) which is not yet solved for more than a year now. There are a few [workarounds](https://github.com/boot2docker/boot2docker/issues/581#issuecomment-153512609) which might work (more or less).
 
-Although dlite was a great solution, there are some
-[flaws related to networking](https://github.com/nlf/dlite/issues/28).
+I found using [dlite](https://github.com/nlf/dlite) to be the best solution. After fighting with boot2docker for weeks installing dlite solved the problem under 10 minutes.
+
+Although dlite was a great solution, there are some [flaws related to networking](https://github.com/nlf/dlite/issues/28).
 
 
 ## How to remove?
