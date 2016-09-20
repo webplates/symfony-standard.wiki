@@ -16,7 +16,7 @@ dip() {
     CONTAINER="$1"
     PROJECT=$(echo ${PWD##*/} | tr -dc '[:alnum:]\n\r' | tr '[:upper:]' '[:lower:]')
 
-    echo "$(docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}} {{.Config.Image}}' `docker ps | grep ${PROJECT}_${CONTAINER} | awk '{print $1}'`)"
+    echo -n "$(docker inspect --format='{{range $i, $e := .NetworkSettings.Networks}}{{$e.IPAddress}} {{$.Config.Image}} (network: {{$i}})\n{{end}}' `docker ps | grep ${PROJECT}_${CONTAINER} | awk '{print $1}'`)" | grep "network: ${PROJECT}_default" | awk '{print $1 " " $2}'
 }
 
 # Run composer with unlimited memory

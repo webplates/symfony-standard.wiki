@@ -41,6 +41,7 @@ Use them to add custom configuration, such as:
 This configuration maps the 8080 port from localhost to the 80 port of the container.
 
 ``` yaml
+services:
     web:
         ports:
             - 8080:80
@@ -49,6 +50,7 @@ This configuration maps the 8080 port from localhost to the 80 port of the conta
 #### Use private git repositories in composer
 
 ``` yaml
+services:
     app:
         volumes:
             - $HOME/.ssh:/var/www/.ssh
@@ -80,6 +82,7 @@ $ docker-compose run db sh -c "mysql -h db -u root symfony < /app/var/symfony.sq
 **Note:** When importing large files you might exceed the `max_allowed_packet` limitation of MySQL. To overcome this limitation, add the following to the `docker-compose.override.yml` file:
 
 ``` yaml
+services:
     db:
         command: mysqld --max_allowed_packet=30M
 ```
@@ -109,7 +112,7 @@ dip() {
     CONTAINER="$1"
     PROJECT=$(echo ${PWD##*/} | tr -dc '[:alnum:]\n\r' | tr '[:upper:]' '[:lower:]')
 
-    echo "$(docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}} {{.Config.Image}}' `docker ps | grep ${PROJECT}_${CONTAINER} | awk '{print $1}'`)"
+    echo -n "$(docker inspect --format='{{range $i, $e := .NetworkSettings.Networks}}{{$e.IPAddress}} {{$.Config.Image}} (network: {{$i}})\n{{end}}' `docker ps | grep ${PROJECT}_${CONTAINER} | awk '{print $1}'`)" | grep "network: ${PROJECT}_default" | awk '{print $1 " " $2}'
 }
 
 # Run composer with unlimited memory

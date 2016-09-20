@@ -14,4 +14,6 @@
     - [Vagrant](Vagrant)
     - [Docker](Docker)
     - [Local development environment](Local-development-environment)
+- Dev tools
+    - [Mailcatcher/Mailhog](Mail-tools)
 - [Testing](Testing)
