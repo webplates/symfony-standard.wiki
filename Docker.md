@@ -1,11 +1,6 @@
 Docker is a powerful container system which allows to run your application in containers. This symfony version comes with a set of containers for development.
 
 
-## Configuration
-
-For the moment the only possible configuration is Blackfire credentials. See `etc/docker/env/blackfire.env.example`.
-
-
 ## Setup
 
 ``` bash
