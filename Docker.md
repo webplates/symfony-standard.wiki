@@ -1,4 +1,12 @@
-Docker is a powerful container system which allows to run your application in containers. This symfony version comes with a set of containers for development.
+Docker is a powerful container system which allows to run your application in containers. This symfony version comes with a set of containers for development and production environments as well.
+
+
+## Requirements
+
+- [Docker](https://docs.docker.com/engine/installation/) (at least 1.10)
+- [Docker Compose](https://docs.docker.com/compose/install/) (at least 1.6)
+
+**Note:** The commands bellow presume that you can access the Docker daemon. Therefor you need to add your user to the `docker` group (on Linux). Check the installation guide for details.
 
 
 ## Setup
