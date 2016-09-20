@@ -3,8 +3,8 @@ Docker is a powerful container system which allows to run your application in co
 
 ## Requirements
 
-- [Docker](https://docs.docker.com/engine/installation/) (at least 1.10)
-- [Docker Compose](https://docs.docker.com/compose/install/) (at least 1.6)
+- [Docker](https://docs.docker.com/engine/installation) (at least 1.10)
+- [Docker Compose](https://docs.docker.com/compose/install) (at least 1.6)
 
 **Note:** The commands bellow presume that you can access the Docker daemon. Therefor you need to add your user to the `docker` group (on Linux). Check the installation guide for details.
 
