@@ -15,5 +15,6 @@
     - [Docker](Docker)
     - [Local development environment](Local-development-environment)
 - Dev tools
+    - [Logging](Logging)
     - [Mailcatcher/Mailhog](Mail-tools)
 - [Testing](Testing)
