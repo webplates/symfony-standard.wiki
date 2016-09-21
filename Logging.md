@@ -67,6 +67,39 @@ services:
 **Note:** We use `localhost` as the log server address because logging in this case is a Docker level thing. All logfiles in the containers are tailed to the standard output which gets collected by Docker and forwarded to the configured log driver. As such this requires host level configuration, hence we use `localhost` and map the port from the Logstash container to the host. To learn more about logging in Docker check the [official documentation](https://docs.docker.com/engine/admin/logging/overview).
 
 
-## (Not) using in projects directly
+## FAQ
+
+
+### Will this work for multiple projects as well?
+
+Absolutely. Docker puts the container name into the log entry (following the pattern `projectname_containername_index`) which you can use as a filter. Try the following: `* AND container_name: projectname_*`
+
+
+### How can I use this stack in a project directly (bypassing Docker logging)?
 
 Most languages have some kind of defacto logging solution. In PHP it's [PSR-3](http://www.php-fig.org/psr/psr-3/) and [Monolog](https://github.com/Seldaek/monolog). Monolog has GELF handlers which can directly communicate with Logstash. However, this is not a recommended way to do logging in your application. It makes your application less portable (every environment need to have Logstash). Docker has a builtin logging solution which makes it rather a DevOps task to decide how logging happens. You can continue using log files during development (or use the above stack).
+
+That said, you can use this setup on the application level too.
+
+You need to create a separate network for Logstash and and containers using it. Then you need to attach each container to this network and use the `logstash` address in your application configuration.
+
+``` bash
+$ docker network create log
+$ docker run -d --name logstash --link elasticsearch_log:elasticsearch -p 12201:12201/udp --network log webplates/logstash
+```
+
+Then in your `docker-compose.override.yml` file add the following configuration:
+
+``` yaml
+services:
+    app:
+        external_links:
+            - logstash
+        networks:
+            - default
+            - log
+
+networks:
+    log:
+        external: true
+```
