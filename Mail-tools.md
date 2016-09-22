@@ -17,7 +17,7 @@ For Mailhog there is an [official image](https://hub.docker.com/r/mailhog/mailho
 Run the following command to set up a named container (which will always autostart with your system):
 
 ``` bash
-$ docker run -d --name mailhog -p 1025:1025 -p 8025:8025 mailhog/mailhog
+$ docker run -d --name mailhog --restart always -p 1025:1025 -p 8025:8025 mailhog/mailhog
 ```
 
 The SMTP port is 1025 on your `localhost`. To see the Web UI, open `http://localhost:8025` in your browser.
@@ -26,7 +26,7 @@ By default Mailhog starts with an in-memory storage which means restarting the c
 Run the following command to set up a Maildir:
 
 ``` bash
-$ docker run -d --name mailhog -p 1025:1025 -p 8025:8025 -v /var/mailhog:/var/mailhog -e MH_STORAGE=maildir -e MH_MAILDIR_PATH=/var/mailhog mailhog/mailhog
+$ docker run -d --name mailhog --restart always -p 1025:1025 -p 8025:8025 -v /var/mailhog:/var/mailhog -e MH_STORAGE=maildir -e MH_MAILDIR_PATH=/var/mailhog mailhog/mailhog
 ```
 
 
@@ -36,7 +36,7 @@ To use the above container in Docker Compose you need to create a separate netwo
 
 ``` bash
 $ docker network create mail
-$ docker run -d --name mailhog -p 1025:1025 -p 8025:8025 --network mail -v /var/mailhog:/var/mailhog -e MH_STORAGE=maildir -e MH_MAILDIR_PATH=/var/mailhog mailhog/mailhog
+$ docker run -d --name mailhog --restart always -p 1025:1025 -p 8025:8025 --network mail -v /var/mailhog:/var/mailhog -e MH_STORAGE=maildir -e MH_MAILDIR_PATH=/var/mailhog mailhog/mailhog
 ```
 
 If you created the mailhog container in the previous section, you can delete it with the following commands:

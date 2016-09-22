@@ -29,9 +29,9 @@ In our case there is not too much configuration which is necessary to be done. I
 Setting up the ELK stack with Docker is easy:
 
 ``` bash
-$ docker run -d --name elasticsearch_log -v "/var/elasticsearch_log/data":/usr/share/elasticsearch/data elasticsearch
-$ docker run -d --name logstash --link elasticsearch_log:elasticsearch -p 12201:12201/udp webplates/logstash
-$ docker run -d --name kibana --link elasticsearch_log:elasticsearch -p 5601:5601 kibana
+$ docker run -d --name elasticsearch_log --restart always -v "/var/elasticsearch_log/data":/usr/share/elasticsearch/data elasticsearch
+$ docker run -d --name logstash --restart always --link elasticsearch_log:elasticsearch -p 12201:12201/udp webplates/logstash
+$ docker run -d --name kibana --restart always --link elasticsearch_log:elasticsearch -p 5601:5601 kibana
 ```
 
 **Note:** It is not recommended to use `elasticsearch` as the container name, because it might conflict with other Elasticsearch containers, hence the alias. You probably don't need more than one Logstash/Kibana container.
@@ -85,7 +85,7 @@ You need to create a separate network for Logstash and and containers using it. 
 
 ``` bash
 $ docker network create log
-$ docker run -d --name logstash --link elasticsearch_log:elasticsearch -p 12201:12201/udp --network log webplates/logstash
+$ docker run -d --name logstash --restart always --link elasticsearch_log:elasticsearch -p 12201:12201/udp --network log webplates/logstash
 ```
 
 Then in your `docker-compose.override.yml` file add the following configuration:
