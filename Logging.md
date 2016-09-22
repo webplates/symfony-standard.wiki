@@ -29,7 +29,7 @@ In our case there is not too much configuration which is necessary to be done. I
 Setting up the ELK stack with Docker is easy:
 
 ``` bash
-$ docker run -d --name elasticsearch_log --restart always -v "/var/elasticsearch_log/data":/usr/share/elasticsearch/data elasticsearch
+$ docker run -d --name elasticsearch_log --restart always -v "/var/docker/elasticsearch_log/data":/usr/share/elasticsearch/data elasticsearch
 $ docker run -d --name logstash --restart always --link elasticsearch_log:elasticsearch -p 12201:12201/udp webplates/logstash
 $ docker run -d --name kibana --restart always --link elasticsearch_log:elasticsearch -p 5601:5601 kibana
 ```
