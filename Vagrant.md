@@ -56,7 +56,7 @@ Some (optional) plugins are preconfigured. You can use them if they are installe
 In some cases Nginx and FPM needs to be restarted for the first time:
 
 ``` bash
-$ vagrant exec sudo service php5.6-fpm restart
+$ vagrant exec sudo service php7.0-fpm restart
 $ vagrant exec sudo service nginx restart
 ```
 
