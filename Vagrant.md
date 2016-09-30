@@ -20,7 +20,7 @@ For easy provisioninig, the Vagrant setup uses [Ansible](https://www.ansible.com
 
 The Vagrant setup provides two ways to configure the provision process:
 
-1. (Mandatory) Create an `etc/vagrant/ansible/vars/config.yml` file based on `etc/vagrant/ansible/vars/config.yml.dist`
+1. (Optional) Create an `etc/vagrant/ansible/vars/config.yml` file based on `etc/vagrant/ansible/vars/config.yml.dist`
    This file allows modifying Ansible configuration. Blackfire credentials must be configured in this file.
 2. (Optional) Create an `etc/vagrant/config.yml` file based on `etc/vagrant/config.yml.dist`
    This file allows to modify the VM preferences (hostname, memory, etc)
