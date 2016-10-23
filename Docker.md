@@ -14,10 +14,10 @@ Docker is a powerful container system which allows to run your application in co
 ``` bash
 $ mkdir -p var/docker # You will get permission issues locally if you don't create this directory first
 $ docker-compose up -d
-$ docker-compose run app make COMPOSEROPTS="--no-interaction" deps # Parameters are set through env vars
-$ docker-compose run frontend make deps
-$ docker-compose run app make [SCHEMA=true] [FIXTURES=true] setup
-$ docker-compose run frontend gulp build
+$ docker-compose run --rm app make COMPOSEROPTS="--no-interaction" deps # Parameters are set through env vars
+$ docker-compose run --rm frontend make deps
+$ docker-compose run --rm app make [SCHEMA=true] [FIXTURES=true] setup
+$ docker-compose run --rm frontend gulp build
 ```
 
 See the above steps explained in [Development](Development#setup) section.
@@ -67,7 +67,7 @@ For more examples see the override file templates in the repository.
 #### Connect to MySQL from console
 
 ``` bash
-$ docker-composer run db mysql -u root -h db # Spins up a new container
+$ docker-composer run --rm db mysql -u root -h db # Spins up a new container
 $ docker-composer exec db mysql -u root # Runs the command in the same container
 ```
 
@@ -76,7 +76,7 @@ $ docker-composer exec db mysql -u root # Runs the command in the same container
 The project root is mounted in the database container as well, so you can access any database dumps within.
 
 ``` bash
-$ docker-compose run db sh -c "mysql -h db -u root symfony < /app/var/symfony.sql"
+$ docker-compose run --rm db sh -c "mysql -h db -u root symfony < /app/var/symfony.sql"
 ```
 
 **Note:** When importing large files you might exceed the `max_allowed_packet` limitation of MySQL. To overcome this limitation, add the following to the `docker-compose.override.yml` file:
@@ -117,10 +117,10 @@ dip() {
 
 # Run composer with unlimited memory
 # TODO: make "which composer" work
-alias docomposer="docker-compose run app php -d memory_limit=-1 /usr/local/bin/composer $@"
+alias docomposer="docker-compose run --rm app php -d memory_limit=-1 /usr/local/bin/composer $@"
 
 # Run Symfony console with unlimited memory
-alias doconsole="docker-compose run app php -d memory_limit=-1 bin/console $@"
+alias doconsole="docker-compose run --rm app php -d memory_limit=-1 bin/console $@"
 
 # Connect to MySQL console
 alias dodb="docker-compose exec db mysql -u root"
