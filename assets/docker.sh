@@ -21,10 +21,10 @@ dip() {
 
 # Run composer with unlimited memory
 # TODO: make "which composer" work
-alias docomposer="docker-compose run app php -d memory_limit=-1 /usr/local/bin/composer $@"
+alias docomposer="docker-compose run --rm app php -d memory_limit=-1 /usr/local/bin/composer $@"
 
 # Run Symfony console with unlimited memory
-alias doconsole="docker-compose run app php -d memory_limit=-1 bin/console $@"
+alias doconsole="docker-compose run --rm app php -d memory_limit=-1 bin/console $@"
 
 # Connect to MySQL console
 alias dodb="docker-compose exec db mysql -u root"
